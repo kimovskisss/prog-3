@@ -15,46 +15,66 @@ struct treenode {
 };
 
 void addBSTtreenode(treenode* root, int data) {
-	if (data < root->data) {
-		if (!(root->left)) root -> left = new treenode(data);
-		else addBSTtreenode(root->left, data);
+	if (!root){
+		root = new treenode(data;
+		return;
 	}
-	else if (data > root->data) {
-		if (!(root->right)) root->right = new treenode(data);
-		else addBSTtreenode(root->right, data);
+	treenode* cur = root;
+
+	while (true){
+		if (data < cur->data){
+			if (!cur->left) {
+				cur->left = new treenode(data);
+				return;
+			}
+			cur = cur->left;
+		}
+		else if (data < cur->data){
+			if (!cur->right) {
+				cur->right = new treenode(data);
+				return;
+			}
+			cur = cur->right;
+		}
+		else return;
 	}
 }
 
 void BST_LOR_traverse(treenode* root) {
 	//L O R
-	if (!root) {
-		BST_LOR_traverse(root->left);
-		cout << root->data;
-		BST_LOR_traverse(root->right);
-	}
+	if (!root) return; 
+	BST_LOR_traverse(root->left);
+	cout << root->data;
+	BST_LOR_traverse(root->right);
 }
 
 void BST_OLR_traverse(treenode* root) {
 	// O L R
-	if (!root) {
-		cout << root->data;
-		BST_OLR_traverse(root->left);
-		BST_OLR_traverse(root->right);
-	}
+	if (!root) return; 
+	cout << root->data;
+	BST_OLR_traverse(root->left);
+	BST_OLR_traverse(root->right);
 }
 
 void BST_ROL_traverse(treenode* root) {
 	// R O L
-	if (!root) {
-		BST_ROL_traverse(root->right);
-		cout << root->data;
-		BST_ROL_traverse(root->left);
-	}
+	if (!root) return;
+	BST_ROL_traverse(root->right);
+	cout << root->data;
+	BST_ROL_traverse(root->left);
 
 }
 
-void printtree(treenode* root) {
+void BST_LRO_traverse (treenode *root){
+	if (!root) return;
+	BST_LRO_traverse (root->left);
+	BST_LRO_traverse (root->right);
+	cout << root->data;
+}
 
+void printtree(treenode* root) {
+	if (!root) return;
+	
 }
 
 void deletetree(treenode* root) {
@@ -63,13 +83,15 @@ void deletetree(treenode* root) {
 	delete root;
 }
 
+
+
 int main()
 {
 	vector<int> elements = { 6,4,10,2,5,8,11 };
 
 	treenode* root = new treenode(elements[0]);
 
-	for (int i = 0; i < elements.size(); i++) {
+	for (int i = 1; i < elements.size(); i++) {
 		addBSTtreenode(root, elements[i]);
 	}
 
